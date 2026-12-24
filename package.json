@@ -1,0 +1,19 @@
+{
+  "name": "roche-limit",
+  "version": "0.1.0",
+  "description": "A small stand-in app that shows how oversized Express sessions get a pod OOM-killed",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "express-session": "1.19.0",
+    "prom-client": "15.1.3"
+  }
+}
