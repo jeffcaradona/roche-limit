@@ -1,0 +1,4 @@
+# Always use Unix line endings, even when cloned on Windows. Git for Windows
+# usually converts files to CRLF, and the extra hidden character could end up
+# inside the settings that containers read from runs/*.env.
+* text=auto eol=lf

@@ -1,14 +1,14 @@
 /**
  * shell/metrics.js: the numbers this app publishes for Prometheus.
  *
- * The rest of the app never imports prom-client. It receives this object and
+ * The rest of the app never imports @prometheus-io/client. It receives this object and
  * calls plainly named methods, so changing metrics libraries means changing
  * only this file.
  */
-import client from 'prom-client';
+import client from '@prometheus-io/client';
 
 export function createMetrics() {
-  // We make our own registry rather than use prom-client's global one. Metric
+  // We make our own registry rather than use @prometheus-io/client's global one. Metric
   // names must be unique per registry, so with the global one a second test
   // creating a second app would crash with "already registered".
   const registry = new client.Registry();
