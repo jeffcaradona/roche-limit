@@ -79,6 +79,35 @@ podman rm -f roche-limit
 
 Run the tests with `npm ci`, then `npm test`.
 
+## Seeing what the session costs
+
+k6 shows *that* the app broke. `tools/watch.js` shows *why*. It records memory
+and session size once a second, from outside the container, so the numbers
+survive a crash. It needs Node 22 or newer, but no `npm install`.
+
+Start it in its own terminal **before** k6, giving each run a name. Press Ctrl+C
+when k6 finishes:
+
+```
+node tools/watch.js http://localhost:8080 run-1
+```
+
+It saves `results/run-1.csv` (one line a second, ready to chart) and
+`results/run-1.md` (the summary). Two 70-second runs, 200 users each:
+
+| | Run 1: KPI data in session | Run 4: ids only |
+|---|---|---|
+| Session carried by each `/unrelated` request | **2.3 MB** | **105 bytes** |
+| Most session data held at one moment (as JSON) | **126.6 MB** | **20.6 KB** |
+| `/unrelated` requests finished | 38 | 1,786 |
+| Total loaded for a page that never used it | 89.1 MB | 183.8 KB |
+| Highest memory seen (RSS) | 369.5 MB | 228.7 MB |
+| Ended | OOM-killed (137) | still running |
+
+Two cautions. Run 1 also had the oversized heap setting, so compare run 2 with
+run 4 to isolate the session. And because it checks once a second, the real peak
+in a crashing run is higher than the one it reports.
+
 ## Reading k6's output
 
 | Number | Meaning |
